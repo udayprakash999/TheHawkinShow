@@ -8,6 +8,7 @@ const aboutWrapper = document.getElementById("aboutWrapper");
 const seasonsWrapper = document.getElementById("seasonsWrapper");
 const episodesWrapper = document.getElementById("episodesWrapper");
 const charactersWrapper = document.getElementById("charactersWrapper");
+const crewWrapper = document.getElementById("crewWrapper");
 const seasonTabs = document.querySelectorAll(".seasonsTab .tab");
 
 const loadingTimeline = gsap.timeline();
@@ -130,7 +131,6 @@ async function fetchCharacters() {
   const data = await fetchData(url);
   data.slice(0, 12).forEach((elem) => {
     const character = elem.character;
-    console.log(character);
     const characterCard = document.createElement("div");
     characterCard.classList.add("characterCard");
     characterCard.innerHTML = `
@@ -143,3 +143,12 @@ async function fetchCharacters() {
   });
 }
 fetchCharacters();
+
+async function fetchCrew() {
+  const url = `${baseURL}/crew`;
+  const data = await fetchData(url);
+  console.log(data);
+  const crewCard = document.createElement('div')
+  crewCard.classList.add('crewCard')
+}
+fetchCrew()

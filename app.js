@@ -60,7 +60,7 @@ async function aboutData() {
   </div>
   <div class="aboutRating">
   <div class="ratingWrapper">
-  <div class="ratingCircle"></div>
+  <div class="ratingBar"></div>
   <div class="ratingOverlay">
   <div class="ratingTag">${rating}%</div>
   </div>

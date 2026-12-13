@@ -5,6 +5,7 @@ const navIcon = document.querySelector(".nav-icon");
 const navClose = document.querySelector(".nav-close");
 const appWrapper = document.getElementById("app-wrapper");
 const aboutWrapper = document.getElementById("aboutWrapper");
+const seasonsWrapper = document.getElementById("seasonsWrapper");
 
 const loadingTimeline = gsap.timeline();
 
@@ -35,7 +36,6 @@ async function fetchData(url) {
 
 async function aboutData() {
   const data = await fetchData(baseURL);
-  console.log(data);
   const rating = data.rating.average * 10;
   const aboutShow = document.createElement("div");
   aboutShow.classList.add("aboutShow");
@@ -58,15 +58,36 @@ async function aboutData() {
     </div>
     <a href=${data.officialSite}>Check Out</a>
   </div>
-  <div class="aboutRating">
-  <div class="ratingWrapper">
-  <div class="ratingBar"></div>
-  <div class="ratingOverlay">
-  <div class="ratingTag">${rating}%</div>
-  </div>
-  </div>
-  </div>
   `;
+  // <div class="aboutRating">
+  // <div class="ratingWrapper">
+  // <div class="ratingBar"></div>
+  // <div class="ratingOverlay">
+  // <div class="ratingTag">${rating}%</div>
+  // </div>
+  // </div>
+  // </div>
   aboutWrapper.appendChild(aboutShow);
 }
 aboutData();
+
+async function fetchSeasons() {
+  const seasons = await fetchData(`${baseURL}/seasons`);
+  seasons.forEach((season) => {
+    console.log(season);
+    const seasonDiv = document.createElement("div");
+    seasonDiv.innerHTML = `<h1>${season.name}</h1>`;
+    seasonsWrapper.appendChild(seasonDiv);
+  });
+}
+fetchSeasons();
+async function fetchEpisodes() {
+  const episodes = await fetchData(`${baseURL}/episodes`);
+  const season1 = episodes.filter((ep) => ep.season === 1);
+  const season2 = episodes.filter((ep) => ep.season === 2);
+  const season3 = episodes.filter((ep) => ep.season === 3);
+  const season4 = episodes.filter((ep) => ep.season === 4);
+  const season5 = episodes.filter((ep) => ep.season === 5);
+  console.log(season1);
+}
+fetchEpisodes();

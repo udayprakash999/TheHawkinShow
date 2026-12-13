@@ -1,4 +1,175 @@
-main{
+main {
+  width: 100%;
+  height: 100vh;
+}
+section {
+  min-height: 100vh;
+  width: 100%;
+  padding: 1rem 2rem;
+}
+.sectionHeading {
+  width: 100%;
+  padding: 1rem 2rem;
+}
+.sectionHeading h3 {
+  font-size: 2rem;
+}
+
+.aboutSection {
+  width: 100%;
+}
+#aboutWrapper {
+  width: 100%;
+  height: 100%;
+}
+.aboutShow {
+  width: 80%;
+  margin: auto;
+  height: 90%;
+  margin-top: 5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  justify-content: space-between;
+}
+.aboutProfile {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.aboutProfile img {
+  width: 100%;
+  height: auto;
+}
+.aboutContent {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.aboutContent h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+.aboutContent p {
+  font-size: 0.75rem;
+  width: 60%;
+}
+.aboutInfo {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.aboutInfo span {
+  font-size: 0.75rem;
+  color: var(--color);
+}
+.genereTags {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.genereTag {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.75rem;
+  color: var(--color);
+  border: 1px solid var(--color);
+}
+.genereTag:hover {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.aboutContent a {
+  margin-top: 1rem;
+  border: 1px solid var(--color);
+  padding: 0.5rem 1.5rem;
+  transition: all 0.25s ease-in-out;
+}
+.aboutContent a:hover {
+  padding: 0.5rem 2.5rem;
+  letter-spacing: 2px;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.aboutRating {
+  width: 20%;
+}
+.ratingWrapper {
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  padding: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.ratingCircle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-origin: center center;
+  transition: all 0.5s ease-in-out;
+  background: var(--color);
+  animation: ratingAnimation 2s ease-in-out infinite;
+}
+@keyframes ratingAnimation {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+    background: conic-gradient(
+      var(--accent) 0% 84%,
+      var(--background) 84% 100%
+    );
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.ratingOverlay {
+  width: 80%;
+  height: 80%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: url("../assets/circle.jpg");
+  background-color: black;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center center;
+  overflow: hidden;
+}
+.ratingTag {
+  width: 100%;
+  height: 100%;
+  font-size: 2rem;
+  color: var(--color);
+  background-color: rgba(0, 0, 0, 0.7);
+  font-family: var(--elite);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 720px) {
+  .aboutShow {
+    flex-direction: column;
+  }
+  .aboutProfile {
     width: 100%;
-    height: 340vh;
+    height: 40%;
+  }
+  .aboutContent {
+    width: 100%;
+    height: 50%;
+  }
 }

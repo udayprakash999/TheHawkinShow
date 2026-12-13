@@ -33,7 +33,8 @@ h2,
 h3,
 a,
 button {
-  font-family: var(--elite);
+  font-family: var(--goth);
+  font-weight: 400;
 }
 #app-wrapper {
   width: 100%;

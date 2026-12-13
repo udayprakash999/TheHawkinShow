@@ -11,15 +11,15 @@ const seasonTabs = document.querySelectorAll(".seasonsTab .tab");
 
 const loadingTimeline = gsap.timeline();
 
-// loadingTimeline.to(loading, {
-//   opacity: "0",
-//   scale: 2,
-//   duration: 2.5,
-// });
-// loadingTimeline.to(appWrapper, {
-//   opacity: "1",
-//   duration: 0.5,
-// });
+loadingTimeline.to(loading, {
+  opacity: "0",
+  scale: 2,
+  duration: 2.5,
+});
+loadingTimeline.to(appWrapper, {
+  opacity: "1",
+  duration: 0.5,
+});
 
 navIcon.addEventListener("click", () => {
   nav.classList.add("open");
@@ -38,6 +38,7 @@ async function fetchData(url) {
 
 async function aboutData() {
   const data = await fetchData(baseURL);
+  console.log(data);
   const rating = data.rating.average;
   const aboutShow = document.createElement("div");
   aboutShow.classList.add("aboutShow");
@@ -46,9 +47,13 @@ async function aboutData() {
     <img src="${data.image.original}" alt="" />
   </div>
   <div class="aboutContent">
+    <div class="aboutHeader">
     <h2>${data.name}</h2>
+    <div class="aboutRating"><span>${rating}/10</span></div>
+    </div>
     <p>${data.summary}</p>
     <div class="aboutInfo">
+    <span>Premiered: ${data.premiered}</span>
     <span>Finished: ${data.ended}</span>
     <span>Language: ${data.language}</span>
     <span>Rating: ${rating}</span>
@@ -86,8 +91,13 @@ async function fetchSeason(n) {
   }
 }
 fetchSeason(1);
+fetchEpisodes(1);
 seasonTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
+    seasonTabs.forEach((t) => {
+      t.classList.remove("active");
+    });
+    tab.classList.add("active");
     fetchSeason(tab.dataset.season);
     fetchEpisodes(tab.dataset.season);
   });
@@ -101,8 +111,17 @@ async function fetchEpisodes(n) {
     const episodeCard = document.createElement("div");
     episodeCard.classList.add("episodeCard");
     episodeCard.innerHTML = `
-    <h4>${ep.name}</h4>
-    `;
+  <div class="thumbnail">
+    <img src="${ep.image.original}" alt="${ep.name}">
+  </div>
+  <div class="episodeInfo">
+    <h3>${ep.name}</h3>
+    <span>${ep.runtime}mins</span>
+    <p>${ep.summary}</p>
+    <div class="episodeTags">
+      <div class="episodeTag">${ep.airdate}</div>
+    </div>
+  </div>    `;
     episodesWrapper.appendChild(episodeCard);
   });
 }

@@ -14,18 +14,16 @@ section {
 .sectionHeading h3 {
   font-size: 2rem;
 }
-
 .aboutSection {
   width: 100%;
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  display: none;
 }
 #aboutWrapper {
   width: 100%;
-  height: 80%;
+  height: 70%;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -38,15 +36,16 @@ section {
   align-items: center;
 }
 .aboutProfile {
-  width: 30%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-start;
 }
 .aboutProfile img {
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 100%;
+  box-shadow: 2px 2px 1px var(--background);
+  border-radius: 1rem;
 }
 .aboutContent {
   width: 55%;
@@ -56,20 +55,35 @@ section {
   justify-content: flex-start;
   gap: 1rem;
 }
+.aboutHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--muted);
+}
+.aboutRating {
+  font-size: 2rem;
+  font-family: var(--elite);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .aboutContent h2 {
   font-size: 3rem;
   margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px var(--background);
 }
 .aboutContent p {
-  font-size: 1rem;
-  width: 60%;
+  font-size: 1.25rem;
+  width: 80%;
 }
 .aboutInfo {
   display: flex;
   gap: 1.5rem;
   margin-top: 2rem;
   flex-wrap: wrap;
-  width: 60%;
 }
 .aboutInfo span {
   line-height: 1;
@@ -173,20 +187,31 @@ section {
   display: flex;
   flex-direction: column;
 }
+.showInfo .sectionHeading h3 {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
 .seasonsTab {
   width: 100%;
   display: flex;
   margin-top: 1rem;
+  overflow: hidden;
+  gap: 0.5rem;
 }
 .tab {
   width: 20%;
-  border: 1px solid var(--color);
+  border-radius: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.75rem 1.5rem;
   transition: all 0.25s ease-in-out;
+  border: 1px solid var(--background);
 }
+.tab.active,
 .tab:hover {
   background: var(--accent);
-  border-color: var(--accent);
+  border: 1px solid var(--color);
 }
 
 .showInfoWrapper {
@@ -195,6 +220,7 @@ section {
   display: flex;
   align-items: stretch;
   justify-content: space-evenly;
+  gap: 2rem;
 }
 #seasonsWrapper {
   width: 30%;
@@ -206,14 +232,52 @@ section {
 }
 #seasonsWrapper h3 {
   line-height: 1;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   font-weight: 300;
+  font-size: 1.25rem;
 }
 #seasonsWrapper p {
-  font-size: 0.75rem;
+  width: 90%;
   line-height: 1;
 }
 #episodesWrapper {
   width: 60%;
   height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1rem;
+}
+.episodeCard {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.5rem;
+}
+.episodeCard .episodeInfo h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.episodeCard .episodeInfo p {
+  width: 90%;
+}
+.episodeInfo span {
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.episodeCard .thumbnail {
+  width: 100%;
+}
+.thumbnail img {
+  width: 100%;
+  height: auto;
+}
+.episodeTag {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.episodeCard:hover {
+  border: 1px solid var(--color);
 }

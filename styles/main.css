@@ -21,16 +21,17 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  display: none;
 }
 #aboutWrapper {
   width: 100%;
   height: 80%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 1rem 2rem;
 }
 .aboutShow {
-  width: 80%;
   height: 100%;
   gap: 3rem;
   display: flex;
@@ -53,22 +54,25 @@ section {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
+  gap: 1rem;
 }
 .aboutContent h2 {
   font-size: 3rem;
   margin-bottom: 2rem;
 }
 .aboutContent p {
-  font-size: 0.75rem;
+  font-size: 1rem;
   width: 60%;
 }
 .aboutInfo {
   display: flex;
   gap: 1.5rem;
   margin-top: 2rem;
+  flex-wrap: wrap;
+  width: 60%;
 }
 .aboutInfo span {
-  font-size: 0.75rem;
+  line-height: 1;
   color: var(--color);
 }
 .genereTags {
@@ -77,7 +81,6 @@ section {
   margin-top: 2rem;
 }
 .genereTag {
-  font-size: 0.75rem;
   padding: 0.25rem 0.75rem;
   border-radius: 0.75rem;
   color: var(--color);
@@ -88,7 +91,7 @@ section {
   border: 1px solid var(--accent);
 }
 .aboutContent a {
-  margin-top: 1rem;
+  margin-top: 2rem;
   border: 1px solid var(--color);
   padding: 0.5rem 1.5rem;
   transition: all 0.25s ease-in-out;
@@ -163,4 +166,54 @@ section {
     width: 100%;
     height: 50%;
   }
+}
+
+/* seasons and episodes */
+.showInfo .sectionHeading {
+  display: flex;
+  flex-direction: column;
+}
+.seasonsTab {
+  width: 100%;
+  display: flex;
+  margin-top: 1rem;
+}
+.tab {
+  width: 20%;
+  border: 1px solid var(--color);
+  padding: 0.75rem 1.5rem;
+  transition: all 0.25s ease-in-out;
+}
+.tab:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.showInfoWrapper {
+  width: 100%;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-evenly;
+}
+#seasonsWrapper {
+  width: 30%;
+  min-height: 20vh;
+}
+#seasonsWrapper img {
+  width: 100%;
+  height: auto;
+}
+#seasonsWrapper h3 {
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+}
+#seasonsWrapper p {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+#episodesWrapper {
+  width: 60%;
+  height: auto;
 }

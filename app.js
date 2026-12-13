@@ -6,18 +6,20 @@ const navClose = document.querySelector(".nav-close");
 const appWrapper = document.getElementById("app-wrapper");
 const aboutWrapper = document.getElementById("aboutWrapper");
 const seasonsWrapper = document.getElementById("seasonsWrapper");
+const episodesWrapper = document.getElementById("episodesWrapper");
+const seasonTabs = document.querySelectorAll(".seasonsTab .tab");
 
 const loadingTimeline = gsap.timeline();
 
-loadingTimeline.to(loading, {
-  opacity: "0",
-  scale: 2,
-  duration: 2.5,
-});
-loadingTimeline.to(appWrapper, {
-  opacity: "1",
-  duration: 0.5,
-});
+// loadingTimeline.to(loading, {
+//   opacity: "0",
+//   scale: 2,
+//   duration: 2.5,
+// });
+// loadingTimeline.to(appWrapper, {
+//   opacity: "1",
+//   duration: 0.5,
+// });
 
 navIcon.addEventListener("click", () => {
   nav.classList.add("open");
@@ -36,7 +38,7 @@ async function fetchData(url) {
 
 async function aboutData() {
   const data = await fetchData(baseURL);
-  const rating = data.rating.average * 10;
+  const rating = data.rating.average;
   const aboutShow = document.createElement("div");
   aboutShow.classList.add("aboutShow");
   aboutShow.innerHTML = `
@@ -49,6 +51,7 @@ async function aboutData() {
     <div class="aboutInfo">
     <span>Finished: ${data.ended}</span>
     <span>Language: ${data.language}</span>
+    <span>Rating: ${rating}</span>
     <span>Avg. Runtime: ${data.averageRuntime}mins</span>
     </div>
     <div class="genereTags">
@@ -71,23 +74,35 @@ async function aboutData() {
 }
 aboutData();
 
-async function fetchSeasons() {
+async function fetchSeason(n) {
   const seasons = await fetchData(`${baseURL}/seasons`);
-  seasons.forEach((season) => {
-    console.log(season);
-    const seasonDiv = document.createElement("div");
-    seasonDiv.innerHTML = `<h1>${season.name}</h1>`;
-    seasonsWrapper.appendChild(seasonDiv);
+  if (n || n < seasons.length) {
+    const curr = seasons[n - 1];
+    seasonsWrapper.innerHTML = `
+    <img src="${curr.image.original}" alt="${curr.name}">
+    <h3>${curr.name}</h3>
+    <p>${curr.summary}</p>
+    `;
+  }
+}
+fetchSeason(1);
+seasonTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    fetchSeason(tab.dataset.season);
+    fetchEpisodes(tab.dataset.season);
+  });
+});
+async function fetchEpisodes(n) {
+  const data = await fetchData(`${baseURL}/episodes`);
+  const episodes = data.filter((ep) => ep.season == n);
+  console.log(episodes);
+  episodesWrapper.innerHTML = ``;
+  episodes.forEach((ep) => {
+    const episodeCard = document.createElement("div");
+    episodeCard.classList.add("episodeCard");
+    episodeCard.innerHTML = `
+    <h4>${ep.name}</h4>
+    `;
+    episodesWrapper.appendChild(episodeCard);
   });
 }
-fetchSeasons();
-async function fetchEpisodes() {
-  const episodes = await fetchData(`${baseURL}/episodes`);
-  const season1 = episodes.filter((ep) => ep.season === 1);
-  const season2 = episodes.filter((ep) => ep.season === 2);
-  const season3 = episodes.filter((ep) => ep.season === 3);
-  const season4 = episodes.filter((ep) => ep.season === 4);
-  const season5 = episodes.filter((ep) => ep.season === 5);
-  console.log(season1);
-}
-fetchEpisodes();

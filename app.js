@@ -7,6 +7,7 @@ const appWrapper = document.getElementById("app-wrapper");
 const aboutWrapper = document.getElementById("aboutWrapper");
 const seasonsWrapper = document.getElementById("seasonsWrapper");
 const episodesWrapper = document.getElementById("episodesWrapper");
+const charactersWrapper = document.getElementById("charactersWrapper");
 const seasonTabs = document.querySelectorAll(".seasonsTab .tab");
 
 const loadingTimeline = gsap.timeline();
@@ -38,7 +39,6 @@ async function fetchData(url) {
 
 async function aboutData() {
   const data = await fetchData(baseURL);
-  console.log(data);
   const rating = data.rating.average;
   const aboutShow = document.createElement("div");
   aboutShow.classList.add("aboutShow");
@@ -105,7 +105,6 @@ seasonTabs.forEach((tab) => {
 async function fetchEpisodes(n) {
   const data = await fetchData(`${baseURL}/episodes`);
   const episodes = data.filter((ep) => ep.season == n);
-  console.log(episodes);
   episodesWrapper.innerHTML = ``;
   episodes.forEach((ep) => {
     const episodeCard = document.createElement("div");
@@ -116,12 +115,31 @@ async function fetchEpisodes(n) {
   </div>
   <div class="episodeInfo">
     <h3>${ep.name}</h3>
-    <span>${ep.runtime}mins</span>
-    <p>${ep.summary}</p>
     <div class="episodeTags">
+      <div class="episodeTag">${ep.runtime}mins</div>
       <div class="episodeTag">${ep.airdate}</div>
     </div>
-  </div>    `;
+    <p>${ep.summary}</p>
+    </div>    `;
     episodesWrapper.appendChild(episodeCard);
   });
 }
+
+async function fetchCharacters() {
+  const url = `${baseURL}/cast`;
+  const data = await fetchData(url);
+  data.slice(0, 12).forEach((elem) => {
+    const character = elem.character;
+    console.log(character);
+    const characterCard = document.createElement("div");
+    characterCard.classList.add("characterCard");
+    characterCard.innerHTML = `
+      <div class="characterProfile">
+        <img src="${character.image.original}" alt="${character.name}">
+      </div>
+      <div class="characterName"><h3>${character.name}</h3></div>
+    `;
+    charactersWrapper.appendChild(characterCard);
+  });
+}
+fetchCharacters();

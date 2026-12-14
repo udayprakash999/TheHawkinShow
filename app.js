@@ -129,6 +129,7 @@ async function fetchEpisodes(n) {
 async function fetchCharacters() {
   const url = `${baseURL}/cast`;
   const data = await fetchData(url);
+  console.log(data);
   data.slice(0, 12).forEach((elem) => {
     const character = elem.character;
     const characterCard = document.createElement("div");
@@ -137,8 +138,11 @@ async function fetchCharacters() {
       <div class="characterProfile">
         <img src="${character.image.original}" alt="${character.name}">
       </div>
-      <div class="characterName"><h3>${character.name}</h3></div>
-    `;
+      <div class="characterName">
+        <h3>${character.name}</h3>
+        <h4>${elem.person.name}</h4>
+        </div>
+        `;
     charactersWrapper.appendChild(characterCard);
   });
 }
@@ -147,8 +151,32 @@ fetchCharacters();
 async function fetchCrew() {
   const url = `${baseURL}/crew`;
   const data = await fetchData(url);
-  console.log(data);
-  const crewCard = document.createElement('div')
-  crewCard.classList.add('crewCard')
+  data.slice(0, 15).forEach((crew) => {
+    let crewImage;
+    let name = crew.person.name
+      .split(" ")
+      .map((alphabet) => alphabet[0])
+      .join("");
+
+    if (crew.person?.image) {
+      crewImage = `<img src="${crew.person?.image.original}">`;
+    } else {
+      crewImage = `<span>${name}</span>`;
+    }
+    const crewCard = document.createElement("div");
+    crewCard.classList.add("crewCard");
+    crewCard.innerHTML = `
+    <div class="crewImage">
+    ${crewImage}
+    </div>
+    <div class="crewInfo">
+    <h3>${crew.person.name}</h3>
+    <h4>${crew.type}</h4>
+    </div>
+    
+    `;
+
+    crewWrapper.appendChild(crewCard);
+  });
 }
-fetchCrew()
+fetchCrew();

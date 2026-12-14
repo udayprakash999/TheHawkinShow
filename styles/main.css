@@ -315,11 +315,84 @@ section {
   aspect-ratio: 3/4;
   overflow: hidden;
 }
+.characterProfile:hover img {
+  transform: scale(1.2);
+}
 .characterProfile img {
   width: 100%;
   height: 100%;
+  transition: all 0.3s ease;
   object-fit: cover;
 }
 .characterName {
   padding: 2rem 1rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: column;
+}
+.characterName h4 {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.link {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  padding: 0 1rem;
+  letter-spacing: 0px;
+  font-size: 1.5rem;
+}
+.link a {
+  position: relative;
+}
+.link a:hover {
+  letter-spacing: 2px;
+}
+.link a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: var(--color);
+  position: absolute;
+  bottom: -5%;
+  left: 50%;
+  transform: translate(-50%);
+}
+.link a:hover::after{
+  width: 120%;
+}
+/* crew */
+#crewWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1rem;
+  justify-content: center;
+}
+.crewCard {
+  width: 30%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  gap: 1rem;
+}
+.crewCard .crewImage {
+  width: 30%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+}
+.crewCard img {
+  width: 100%;
+  height: auto;
+}
+.crewCard h4 {
+  color: var(--muted);
+  font-size: 0.75rem;
 }

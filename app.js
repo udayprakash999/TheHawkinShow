@@ -11,6 +11,7 @@ const charactersWrapper = document.getElementById("charactersWrapper");
 const crewWrapper = document.getElementById("crewWrapper");
 const seasonTabs = document.querySelectorAll(".seasonsTab .tab");
 const navLinks = document.querySelectorAll(".navLink");
+const upside = document.getElementById("upside");
 
 const loadingTimeline = gsap.timeline();
 
@@ -27,16 +28,24 @@ loadingTimeline.from(appWrapper, {
 
 navIcon.addEventListener("click", () => {
   nav.classList.add("open");
+  document.body.style.overflow = "hidden";
 });
 navClose.addEventListener("click", () => {
+  document.body.style.overflow = "auto";
   nav.classList.remove("open");
 });
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
+    document.body.style.overflow = "auto";
     nav.classList.remove("open");
   });
 });
 
+let isUpside = false;
+upside.addEventListener("click", () => {
+  document.body.classList.toggle("upside");
+  document.querySelector('.upsideFog').classList.toggle('upsideOn')
+});
 const baseURL = `https://api.tvmaze.com/shows/2993`;
 
 async function fetchData(url) {

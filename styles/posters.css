@@ -1,8 +1,8 @@
-#galleryWrapper {
+#postersWrapper {
   width: 100%;
   height: 100%;
 }
-.galleryHeader {
+.postersHeader {
   width: 100%;
   height: 100vh;
   background: url("../assets/galleryBG.jpg");
@@ -10,7 +10,7 @@
   background-size: 100% auto;
   background-position: center bottom;
 }
-.galleryHero {
+.postersHero {
   background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 1));
   width: 100%;
   height: 100%;
@@ -29,10 +29,10 @@
   transform: translate(-50%, -50%);
 }
 
-.galleryHero img {
+.postersHero img {
   width: 100%;
 }
-.galleryHero .galleryCta {
+.postersHero .postersCta {
   position: absolute;
   display: flex;
   align-items: center;
@@ -42,13 +42,13 @@
   gap: 0.5rem;
 }
 
-.galleryCta span {
+.postersCta span {
   width: 3rem;
   height: 1px;
   background: var(--muted);
   animation: ctaSpan 1s infinite ease-in-out;
 }
-.galleryCta h3 {
+.postersCta h3 {
   animation: ctaText 1s infinite ease-in-out;
   color: var(--muted);
   text-transform: uppercase;
@@ -75,7 +75,7 @@
     color: var(--muted);
   }
 }
-.galleryMain {
+.postersMain {
   width: 100%;
   background: rgba(0, 0, 0, 1);
   padding-top: 4rem;
@@ -91,11 +91,10 @@
   justify-content: center;
 }
 
-.galleryFooter {
+.postersFooter {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: black;
   padding-top: 2rem;
 }

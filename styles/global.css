@@ -4,12 +4,22 @@
   --background: #09090b;
   --surface: #171719;
   --color: #e8e1d8;
-  --accent: #c62828;
-  --accent-hover: #7a1918;
+  --accent: #dd6c2a;
+  --accent-hover: #fbb490;
   --muted: rgba(255, 255, 255, 0.6);
   --serif: "Libre Baskerville", serif;
   --elite: "Special Elite", system-ui;
   --goth: "Special Gothic Expanded One", sans-serif;
+}
+body.upside {
+  --background: #27241d;
+  --surface: #605949;
+  --color: #31d2f1 !important;
+  --accent: #1a5a84;
+  --accent-hover: #1570a9;
+  --muted: rgba(255, 255, 255, 0.6);
+  --serif: "Libre Baskerville", serif;
+  --goth: "Special Elite", system-ui;
 }
 * {
   padding: 0;
@@ -37,6 +47,18 @@ button {
   font-family: var(--goth);
   font-weight: 400;
 }
+.upsideFog {
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  position: fixed;
+  z-index: 200000;
+  background: linear-gradient(rgba(0, 0, 0, 0.1),rgba(0, 0, 0, 0.6));
+  display: none;
+}
+.upsideFog.upsideOn {
+  display: block;
+}
 #app-wrapper {
   width: 100%;
   height: 100vh;
@@ -58,3 +80,14 @@ button {
   width: 80%;
   text-align: center;
 }
+#upside {
+  width: 2rem;
+  height: 2rem;
+  background-color: red;
+  border-radius: 50%;
+  position: fixed;
+  bottom: 2.5%;
+  right: 2.5%;
+  z-index: 90000;
+}
+ 

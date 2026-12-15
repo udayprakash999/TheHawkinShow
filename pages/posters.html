@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Posters - TheHawkinShow</title>
+    <link rel="stylesheet" href="../styles/global.css" />
+    <link rel="stylesheet" href="../styles/posters.css" />
+  </head>
+  <body>
+    <div id="postersWrapper">
+      <div class="postersHeader">
+        <div class="postersHero">
+          <div class="sectionHeading">
+            <h3>The Poster Archive</h3>
+          </div>
+          <div class="postersCta">
+            <span></span>
+            <h3><a href="#posterGallery">Scroll</a></h3>
+          </div>
+        </div>
+      </div>
+      <div class="postersMain">
+        <div class="posterGallery" id="posterGallery"></div>
+      </div>
+      <div class="postersFooter">
+        <p class="disclaimer">
+          This is a fan made website and is not in any way associated with the
+          production or crew of the Netflix show Stranger Things.
+        </p>
+      </div>
+    </div>
+    <script>
+      const posterGallery = document.getElementById("posterGallery");
+      for (i = 1; i < 109; i++) {
+        const posterImage = document.createElement("div");
+        posterImage.classList.add("posterImage");
+        posterImage.innerHTML = `
+            <img src="../assets/posters/${i}.jpg" alt="poster ${i}">
+        `;
+        posterGallery.appendChild(posterImage);
+      }
+    </script>
+  </body>
+</html>

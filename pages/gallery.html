@@ -4,42 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gallery - TheHawkinShow</title>
-    <link rel="stylesheet" href="../styles/global.css" />
-    <link rel="stylesheet" href="../styles/gallery.css" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      #galleryMain {
+        width: 100%;
+        overflow-x: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        padding: 2rem 3rem;
+        gap: 1rem;
+      }
+      .image {
+        width: 30%;
+      }
+      .image img {
+        width: 100%;
+        height: auto;
+      }
+      .disclaimer{
+        width: 100%;
+        padding: 1rem 3rem;
+      }
+    </style>
   </head>
   <body>
-    <div id="galleryWrapper">
-      <div class="galleryHeader">
-        <div class="galleryHero">
-          <div class="sectionHeading">
-            <h3>The Poster Archive</h3>
-          </div>
-          <div class="galleryCta">
-            <span></span>
-            <h3><a href="#galleryMain">Scroll</a></h3>
-          </div>
-        </div>
-      </div>
-      <div class="galleryMain" id="galleryMain">
-        <div id="posterGallery"></div>
-      </div>
-      <div class="galleryFooter">
-        <p class="disclaimer">
-          This is a fan made website and is not in any way associated with the
-          production or crew of the Netflix show Stranger Things.
-        </p>       
-      </div>
-    </div>
+    <div id="galleryMain"></div>
+    <p class="disclaimer">
+      This is a fan made website and is not in any way associated with the
+      production or crew of the Netflix show Stranger Things.
+    </p>
     <script>
-      const posterGallery = document.getElementById("posterGallery");
-      for (i = 1; i < 109; i++) {
-        const posterImage = document.createElement("div");
-        posterImage.classList.add("posterImage");
-        posterImage.innerHTML = `
-            <img src="../assets/posters/${i}.jpg" alt="poster ${i}">
-        `;
-        posterGallery.appendChild(posterImage);
+      const baseURL = `https://api.tvmaze.com/shows/2993`;
+      const galleryMain = document.querySelector("#galleryMain");
+
+      async function fetchData(url) {
+        const response = await fetch(url);
+        const result = await response.json();
+        return result;
       }
+      async function fetchImages() {
+        const url = `${baseURL}/images`;
+        const data = await fetchData(url);
+        data.forEach((elem) => {
+          console.log(elem);
+          const image = document.createElement("div");
+          image.classList.add("image");
+          image.innerHTML = `<img src="${elem.resolutions.original.url}">`;
+          galleryMain.appendChild(image);
+        });
+      }
+      fetchImages();
     </script>
   </body>
 </html>

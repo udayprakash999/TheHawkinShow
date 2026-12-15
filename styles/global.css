@@ -52,3 +52,9 @@ button {
     font-size: 65%;
   }
 }
+
+.disclaimer {
+  padding: 1rem 2rem;
+  width: 80%;
+  text-align: center;
+}

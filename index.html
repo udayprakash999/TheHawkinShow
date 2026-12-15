@@ -8,8 +8,7 @@
   </head>
   <body>
     <div id="loading">
-      <div id="loadingImage">
-      </div>
+      <div id="loadingImage"></div>
     </div>
     <div id="app-wrapper">
       <nav>
@@ -19,15 +18,16 @@
             <span></span>
           </div>
           <div class="navbar">
-            <a href="#" class="navLink">Home</a>
-            <a href="#" class="navLink">Episodes</a>
-            <a href="#" class="navLink">Characters</a>
-            <a href="#" class="navLink">Crew</a>
+            <a href="#home" class="navLink">Home</a>
+            <a href="#seasons" class="navLink">Episodes</a>
+            <a href="#characters" class="navLink">Characters</a>
+            <a href="./pages/gallery.html" class="navLink">Posters</a>
+            <a href="#crew" class="navLink">Crew</a>
           </div>
         </div>
       </nav>
       <div class="nav-icon"><span></span> <span></span></div>
-      <header>
+      <header id="home">
         <div class="hero-background"></div>
         <div class="hero-overlay">
           <div id="aboutWrapper"></div>
@@ -56,7 +56,7 @@
           <div class="sectionHeading"><h3>The Characters</h3></div>
           <div id="charactersWrapper"></div>
           <div class="link">
-            <a href="">Explore All</a>
+            <a href="./pages/characters.html">Explore All</a>
           </div>
         </section>
         <section id="crew" class="crew">
@@ -64,7 +64,12 @@
           <div id="crewWrapper"></div>
         </section>
       </main>
-      <footer></footer>
+      <footer>
+        <p class="disclaimer">
+          This is a fan made website and is not in any way associated with the
+          production or crew of the Netflix show Stranger Things.
+        </p>
+      </footer>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
     <script src="app.js"></script>

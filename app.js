@@ -10,6 +10,7 @@ const episodesWrapper = document.getElementById("episodesWrapper");
 const charactersWrapper = document.getElementById("charactersWrapper");
 const crewWrapper = document.getElementById("crewWrapper");
 const seasonTabs = document.querySelectorAll(".seasonsTab .tab");
+const navLinks = document.querySelectorAll(".navLink");
 
 const loadingTimeline = gsap.timeline();
 
@@ -20,7 +21,7 @@ loadingTimeline.to(loading, {
 });
 loadingTimeline.from(appWrapper, {
   opacity: "1",
-  transform : "translateX(100%)",
+  transform: "translateX(100%)",
   duration: 1,
 });
 
@@ -29,6 +30,11 @@ navIcon.addEventListener("click", () => {
 });
 navClose.addEventListener("click", () => {
   nav.classList.remove("open");
+});
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+  });
 });
 
 const baseURL = `https://api.tvmaze.com/shows/2993`;

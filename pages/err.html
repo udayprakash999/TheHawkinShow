@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error - TheHawkinShow</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      main {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .image {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .image img {
+        width: auto;
+        height: 80%;
+      }
+      .textErr {
+        width: auto;
+        height: 100%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .textErr h3 {
+        font-size: 4rem;
+      }
+      .textErr h6 {
+        font-size: 1.5rem;
+        width: 60%;
+      }
+      .textErr a {
+        font-size: 1.25rem;
+        border: 1px solid var(--color);
+        padding: 0.5rem 1.5rem;
+        margin-top: 2rem;
+      }
+      .textErr a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="image">
+        <img src="../assets/err.png" alt="" />
+      </div>
+      <div class="textErr">
+        <h3>Error - 404</h3>
+        <h6>Can't find what you area looking for? Go back to Homepage</h6>
+        <a href="../index.html">Homepage</a>
+      </div>
+    </main>
+  </body>
+</html>

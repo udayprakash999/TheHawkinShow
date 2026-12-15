@@ -363,6 +363,10 @@ section {
   width: 120%;
 }
 /* crew */
+.crew .sectionHeading h3{
+  font-size: 2.5rem;
+  margin: 2rem 0;
+}
 #crewWrapper {
   display: flex;
   flex-wrap: wrap;

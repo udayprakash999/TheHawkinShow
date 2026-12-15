@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery - TheHawkinShow</title>
+    <link rel="stylesheet" href="../styles/global.css" />
+    <link rel="stylesheet" href="../styles/gallery.css" />
+  </head>
+  <body>
+    <div id="galleryWrapper">
+      <div class="galleryHeader">
+        <div class="galleryHero">
+          <div class="sectionHeading">
+            <h3>The Poster Archive</h3>
+          </div>
+          <div class="galleryCta">
+            <span></span>
+            <h3><a href="#galleryMain">Scroll</a></h3>
+          </div>
+        </div>
+      </div>
+      <div class="galleryMain" id="galleryMain">
+        <div id="posterGallery"></div>
+      </div>
+      <div class="galleryFooter">
+        <div class="discalaimer">
+            <p></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const posterGallery = document.getElementById("posterGallery");
+      for (i = 1; i < 109; i++) {
+        const posterImage = document.createElement("div");
+        posterImage.classList.add("posterImage");
+        posterImage.innerHTML = `
+            <img src="../assets/posters/${i}.jpg" alt="poster ${i}">
+        `;
+        posterGallery.appendChild(posterImage);
+      }
+    </script>
+  </body>
+</html>

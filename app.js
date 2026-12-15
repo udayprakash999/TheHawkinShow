@@ -16,11 +16,12 @@ const loadingTimeline = gsap.timeline();
 loadingTimeline.to(loading, {
   opacity: "0",
   scale: 2,
-  duration: 2.5,
+  duration: 4,
 });
-loadingTimeline.to(appWrapper, {
+loadingTimeline.from(appWrapper, {
   opacity: "1",
-  duration: 0.5,
+  transform : "translateX(100%)",
+  duration: 1,
 });
 
 navIcon.addEventListener("click", () => {

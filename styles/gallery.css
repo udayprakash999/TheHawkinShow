@@ -1,0 +1,93 @@
+#galleryWrapper {
+  width: 100%;
+  height: 100%;
+}
+.galleryHeader {
+  width: 100%;
+  height: 100vh;
+  background: url("../assets/nav.jpg");
+  background-attachment: fixed;
+  background-size: 100% auto;
+  background-position: center bottom;
+}
+.galleryHero {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 1));
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.sectionHeading h3 {
+  font-size: 4rem;
+  text-shadow: 1px 1px 2px black;
+}
+.sectionHeading {
+  padding: 1rem 2rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.galleryHero img {
+  width: 100%;
+}
+.galleryHero .galleryCta {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  bottom: 0;
+  right: 0%;
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+.galleryCta span {
+  width: 3rem;
+  height: 1px;
+  background: var(--muted);
+  animation: ctaSpan 1s infinite ease-in-out;
+}
+.galleryCta h3 {
+  animation: ctaText 1s infinite ease-in-out;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+@keyframes ctaSpan {
+  0% {
+    background: var(--muted);
+  }
+  50% {
+    background: var(--color);
+  }
+  100% {
+    background: var(--muted);
+  }
+}
+@keyframes ctaText {
+  0% {
+    color: var(--muted);
+  }
+  50% {
+    color: var(--color);
+  }
+  100% {
+    color: var(--muted);
+  }
+}
+.galleryMain {
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 1);
+  padding-top: 4rem;
+}
+#posterGallery {
+  width: 90%;
+  height: 80%;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
